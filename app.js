@@ -7,7 +7,7 @@ const I18N = {
     brand: 'REINTRODUCING NUMBERS',
     scrollHint: 'Scroll or press ← →',
     indexBtn: 'Index',
-    drawerTitle: 'Index — 19 Families',
+    drawerTitle: `Index — ${CATEGORIES.length} Families`,
     factorization: 'Prime factors',
     binary: 'Binary',
     belongsTo: 'Member of these families',
@@ -19,7 +19,7 @@ const I18N = {
     brand: 'מציגים מחדש את המספרים',
     scrollHint: 'גלול או לחץ ← →',
     indexBtn: 'אינדקס',
-    drawerTitle: 'אינדקס — 19 משפחות',
+    drawerTitle: `אינדקס — ${CATEGORIES.length} משפחות`,
     factorization: 'פירוק לגורמים',
     binary: 'ייצוג בינארי',
     belongsTo: 'שייך למשפחות הבאות',
@@ -87,6 +87,7 @@ const inspectorBinary = document.getElementById('inspector-binary');
 const inspectorChips = document.getElementById('inspector-chips');
 
 const chapterNum = document.getElementById('chapter-num');
+const chapterTotal = document.getElementById('chapter-total');
 const titleActive = document.getElementById('title-active');
 const titleGhost = document.getElementById('title-ghost');
 const zenTitle = document.getElementById('zen-title');
@@ -784,6 +785,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 // ── Boot ────────────────────────────────────────────────────────────────
+if (chapterTotal) chapterTotal.textContent = `/ ${CATEGORIES.length}`;
 buildGrid();
 buildScrollRail();
 initMagneticButtons();

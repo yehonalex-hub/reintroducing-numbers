@@ -179,13 +179,27 @@ export const CATEGORIES = [
     id: 'multiples-3',
     nameEn: 'Multiples of 3',
     nameHe: 'כפולות של 3',
-    color: '#D96B1B',
+    color: '#D9651B',
     formula: 'n ≡ 0 (mod 3)',
     descEn: 'Integers evenly divisible by 3 — their digit sum is also divisible by 3.',
     descHe: 'מספרים המתחלקים ב-3 ללא שארית — גם סכום ספרותיהם מתחלק ב-3.',
     compute: (maxN) => {
       const s = new Set();
       for (let i = 3; i <= maxN; i += 3) s.add(i);
+      return s;
+    },
+  },
+  {
+    id: 'multiples-4',
+    nameEn: 'Multiples of 4',
+    nameHe: 'כפולות של 4',
+    color: '#DA711A',
+    formula: 'n ≡ 0 (mod 4)',
+    descEn: 'Every fourth integer, tracing a staggered diagonal lattice across the grid.',
+    descHe: 'כל מספר רביעי — יוצרים תבנית אלכסונית מדורגת לאורך הגריד.',
+    compute: (maxN) => {
+      const s = new Set();
+      for (let i = 4; i <= maxN; i += 4) s.add(i);
       return s;
     },
   },
@@ -204,10 +218,66 @@ export const CATEGORIES = [
     },
   },
   {
+    id: 'multiples-6',
+    nameEn: 'Multiples of 6',
+    nameHe: 'כפולות של 6',
+    color: '#DA8618',
+    formula: 'n ≡ 0 (mod 6)',
+    descEn: 'Even multiples of 3, carving steep repeating diagonals through the table.',
+    descHe: 'כפולות זוגיות של 3 — חוצות את הגריד באלכסונים חדים ומחזוריים.',
+    compute: (maxN) => {
+      const s = new Set();
+      for (let i = 6; i <= maxN; i += 6) s.add(i);
+      return s;
+    },
+  },
+  {
+    id: 'multiples-7',
+    nameEn: 'Multiples of 7',
+    nameHe: 'כפולות של 7',
+    color: '#DC8E17',
+    formula: 'n ≡ 0 (mod 7)',
+    descEn: 'Stepping by 7 creates a striking knight-like diagonal rhythm in base 10.',
+    descHe: 'קפיצות של 7 יוצרות מקצב אלכסוני מרתק במבנה העשרוני.',
+    compute: (maxN) => {
+      const s = new Set();
+      for (let i = 7; i <= maxN; i += 7) s.add(i);
+      return s;
+    },
+  },
+  {
+    id: 'multiples-8',
+    nameEn: 'Multiples of 8',
+    nameHe: 'כפולות של 8',
+    color: '#DF9716',
+    formula: 'n ≡ 0 (mod 8)',
+    descEn: 'Multiples of 2³, marching in clean two-column diagonal cascades.',
+    descHe: 'כפולות של 2³ — יורדות במדרגות אלכסוניות נקיות.',
+    compute: (maxN) => {
+      const s = new Set();
+      for (let i = 8; i <= maxN; i += 8) s.add(i);
+      return s;
+    },
+  },
+  {
+    id: 'multiples-9',
+    nameEn: 'Multiples of 9',
+    nameHe: 'כפולות של 9',
+    color: '#E09F18',
+    formula: 'n ≡ 0 (mod 9)',
+    descEn: 'A single dramatic diagonal from 9 to 90 — every member’s digits sum to a multiple of 9.',
+    descHe: 'אלכסון מרהיב אחד מ-9 עד 90 — סכום הספרות של כל מספר מתחלק ב-9.',
+    compute: (maxN) => {
+      const s = new Set();
+      for (let i = 9; i <= maxN; i += 9) s.add(i);
+      return s;
+    },
+  },
+  {
     id: 'multiples-10',
     nameEn: 'Multiples of 10',
     nameHe: 'כפולות של 10',
-    color: '#D99416',
+    color: '#E2A61D',
     formula: 'n ≡ 0 (mod 10)',
     descEn: 'Powers and multiples of our decimal base, lining the rightmost edge.',
     descHe: 'כפולות הבסיס העשרוני, המסודרות לאורך העמודה הימנית.',
