@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reintroducing Numbers — Studio Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Frank+Ruhl+Libre:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Heebo:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Quiet Parallax Background Watermark Layer -->
+  <div class="parallax-bg" id="parallax-bg" aria-hidden="true">
+    <span class="parallax-glyph" id="parallax-glyph">01</span>
+  </div>
+
+  <!-- Minimal Monochrome Top Bar -->
+  <header class="top-bar" id="top-bar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 36 18" fill="none" aria-hidden="true">
+        <path d="M2 15L11 4L18 12L25 3L34 15" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="brand-text" data-i18n="brand">REINTRODUCING NUMBERS</span>
+    </div>
+
+    <div class="top-actions">
+      <button class="chrome-btn magnetic" id="btn-grid-size" title="Grid resolution">10×10</button>
+      <span class="chrome-sep" aria-hidden="true">/</span>
+      <button class="chrome-btn magnetic" id="btn-lang" title="Switch language / החלף שפה">עב</button>
+      <span class="chrome-sep" aria-hidden="true">/</span>
+      <button class="chrome-icon magnetic" id="btn-sound" title="Toggle harmonic audio" aria-label="Toggle sound" aria-pressed="false">
+        <svg class="morph-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path class="sound-wave-1" d="M15.5 8.5a5 5 0 0 1 0 7" />
+          <path class="sound-wave-2" d="M19 5a10 10 0 0 1 0 14" />
+          <line class="sound-mute-slash" x1="22" y1="9" x2="16" y2="15" />
+          <line class="sound-mute-slash" x1="16" y1="9" x2="22" y2="15" />
+        </svg>
+      </button>
+      <button class="chrome-icon magnetic" id="btn-zen" title="Cinema Mode (Z)" aria-label="Cinema mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9" />
+          <polyline points="9 21 3 21 3 15" />
+          <line x1="21" y1="3" x2="14" y2="10" />
+          <line x1="3" y1="21" x2="10" y2="14" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Zen Exit -->
+  <button class="zen-exit hidden magnetic" id="btn-zen-exit" title="Exit Cinema Mode (Z / Esc)">
+    <span data-i18n="exitZen">Exit Cinema</span>
+  </button>
+
+  <!-- Full-Bleed Asymmetric Studio Stage -->
+  <main class="stage" id="stage">
+    <!-- Left Editorial Column (Information + Controls + Expanding Inspector) -->
+    <section class="editorial-col" id="editorial-col">
+      <!-- Default Family View -->
+      <div class="editorial-panel" id="family-panel">
+        <div class="chapter-meta">
+          <span class="accent-dot" aria-hidden="true"></span>
+          <span class="chapter-index">
+            <span class="odometer" id="chapter-num">01</span>
+            <span class="chapter-total">/ 19</span>
+          </span>
+          <span class="scroll-hint" data-i18n="scrollHint">Scroll or press ← →</span>
+        </div>
+
+        <!-- Monumental Display Title with Directional Slide -->
+        <div class="title-viewport" aria-live="polite">
+          <h1 class="display-title title-ghost" id="title-ghost" aria-hidden="true"></h1>
+          <h1 class="display-title title-active" id="title-active">Natural Numbers</h1>
+        </div>
+
+        <!-- Quiet Formula & Description -->
+        <div class="editorial-copy" id="editorial-copy">
+          <div class="formula-row">
+            <code class="meta-formula" id="meta-formula">n ∈ {1, 2, 3, …}</code>
+            <span class="count-pill">
+              <span class="odometer" id="match-count">100</span>
+              <span class="count-of" id="match-total">/ 100</span>
+            </span>
+          </div>
+          <p class="meta-desc" id="meta-desc">All positive counting integers from 1 onward.</p>
+        </div>
+
+        <!-- Hairline Progress Scrubber -->
+        <div class="progress-rail" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <!-- Quiet Architectural Controls (No Floating Pill Dock) -->
+        <div class="editorial-controls">
+          <div class="ctrl-transport">
+            <button class="ctrl-btn magnetic" id="btn-prev" title="Previous (←)" aria-label="Previous family">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="11 18 5 12 11 6" />
+              </svg>
+            </button>
+            <button class="ctrl-btn ctrl-primary magnetic" id="btn-play" title="Play / Pause (Space)" aria-label="Play or pause" data-playing="true">
+              <svg class="morph-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect class="bar-left" x="6" y="5" width="3.5" height="14" rx="1" />
+                <rect class="bar-right" x="14.5" y="5" width="3.5" height="14" rx="1" />
+                <polygon class="tri-play" points="7,5 19,12 7,19" />
+              </svg>
+            </button>
+            <button class="ctrl-btn magnetic" id="btn-next" title="Next (→)" aria-label="Next family">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="13 6 19 12 13 18" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="ctrl-utilities">
+            <button class="text-btn magnetic" id="btn-speed" title="Playback speed">1×</button>
+            <button class="text-btn expanding-btn magnetic" id="btn-drawer" title="Browse all 19 families">
+              <span class="btn-dot" aria-hidden="true"></span>
+              <span data-i18n="indexBtn">Index</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Expanding Number Inspector (Replaces Generic Modal) -->
+      <div class="editorial-panel inspector-panel hidden" id="inspector-panel" aria-live="polite">
+        <button class="undo-btn magnetic" id="btn-inspector-back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="11 18 5 12 11 6" />
+          </svg>
+          <span id="inspector-back-label" data-i18n="backToFamily">Return</span>
+        </button>
+
+        <div class="inspector-header">
+          <span class="inspector-num" id="inspector-num">28</span>
+          <div class="inspector-specs">
+            <div class="spec-row">
+              <span class="spec-label" data-i18n="factorization">Prime factors</span>
+              <span class="spec-val" id="inspector-factors">2² × 7</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label" data-i18n="binary">Binary</span>
+              <span class="spec-val mono" id="inspector-binary">11100₂</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="inspector-label" data-i18n="belongsTo">Member of these families</div>
+        <div class="inspector-chips" id="inspector-chips"></div>
+      </div>
+    </section>
+
+    <!-- Right Focal Centerpiece: The Monumental Mathematical Grid -->
+    <section class="grid-col" id="grid-col">
+      <!-- Zen-mode-only minimalist title -->
+      <h2 class="zen-title" id="zen-title" aria-hidden="true">Natural Numbers</h2>
+
+      <div class="grid-frame" id="grid-frame">
+        <canvas id="tile-canvas"></canvas>
+        <div class="spotlight-layer" id="spotlight-layer" aria-hidden="true"></div>
+        <div class="number-grid" id="number-grid" role="grid" aria-label="Interactive number grid"></div>
+      </div>
+
+      <div class="grid-caption">
+        <span data-i18n="clickHint">Click any integer to inspect its mathematical DNA</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Vertical Scroll-Driven Chapter Rail (Right Edge) -->
+  <nav class="scroll-rail" id="scroll-rail" aria-label="Chapter index"></nav>
+
+  <!-- Minimal Index Drawer -->
+  <aside class="drawer hidden" id="categories-drawer" aria-label="Number families index">
+    <div class="drawer-header">
+      <h2 data-i18n="drawerTitle">Index — 19 Families</h2>
+      <button class="chrome-icon magnetic" id="btn-drawer-close" aria-label="Close index">✕</button>
+    </div>
+    <div class="drawer-list" id="drawer-list"></div>
+  </aside>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
