@@ -1337,3 +1337,109 @@ body.zen-mode .grid-frame {
 .admin-status.error {
   color: #f87171;
 }
+
+.admin-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.admin-refresh-btn {
+  background: transparent;
+  border: 1px solid var(--hairline);
+  color: var(--fg-muted);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  font-family: var(--font-ui);
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.admin-refresh-btn:hover {
+  color: var(--fg);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.visitor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 150px;
+  overflow-y: auto;
+  padding: 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--hairline);
+}
+
+.visitor-empty {
+  padding: 12px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--fg-subtle);
+}
+
+.visitor-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fg-muted);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-align: start;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.visitor-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--fg);
+}
+
+.visitor-item.selected {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--accent);
+  color: var(--fg);
+}
+
+.visitor-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.visitor-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.visitor-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.65);
+  flex-shrink: 0;
+}
+
+.visitor-dot.all {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.visitor-meta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--fg-subtle);
+  flex-shrink: 0;
+}

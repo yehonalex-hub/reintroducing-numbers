@@ -228,8 +228,18 @@
       </div>
 
       <div class="admin-field">
-        <label for="admin-text">הודעה למבקרים (עד 280 תווים)</label>
-        <textarea id="admin-text" rows="3" maxlength="280" dir="auto" placeholder="כתוב כאן מה שיופיע לכולם על המסך…"></textarea>
+        <div class="admin-field-row">
+          <label>אל מי לשלוח (<span id="admin-online-count">—</span> מחוברים כרגע)</label>
+          <button type="button" class="admin-refresh-btn" id="admin-refresh">רענן</button>
+        </div>
+        <div class="visitor-list" id="admin-online-list">
+          <div class="visitor-empty">הזן קוד PIN כדי לראות מי מחובר כרגע</div>
+        </div>
+      </div>
+
+      <div class="admin-field">
+        <label for="admin-text">הודעה למסך (עד 280 תווים)</label>
+        <textarea id="admin-text" rows="3" maxlength="280" dir="auto" placeholder="כתוב כאן מה שיופיע על המסך…"></textarea>
       </div>
 
       <div class="admin-styles">
