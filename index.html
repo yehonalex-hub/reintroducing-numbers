@@ -187,7 +187,73 @@
     <div class="drawer-list" id="drawer-list"></div>
   </aside>
 
+  <!-- Live Broadcast Banner (Subtle Bottom Bar) -->
+  <div class="live-banner hidden" id="live-banner" role="status" aria-live="polite">
+    <span class="live-indicator" aria-hidden="true">
+      <span class="live-dot"></span>
+      LIVE
+    </span>
+    <span class="live-banner-text" id="live-banner-text" dir="auto"></span>
+    <button class="live-dismiss" id="live-banner-close" aria-label="Dismiss message">✕</button>
+  </div>
+
+  <!-- Live Broadcast Center-Screen Spotlight Overlay -->
+  <div class="live-overlay hidden" id="live-overlay" role="dialog" aria-live="assertive">
+    <div class="live-overlay-card">
+      <div class="live-overlay-top">
+        <span class="live-indicator">
+          <span class="live-dot"></span>
+          LIVE MESSAGE
+        </span>
+        <button class="live-dismiss" id="live-overlay-close" aria-label="Dismiss message">✕</button>
+      </div>
+      <p class="live-overlay-text" id="live-overlay-text" dir="auto"></p>
+    </div>
+  </div>
+
+  <!-- Secret Admin Broadcast Composer (#admin or Shift+M) -->
+  <div class="admin-modal hidden" id="admin-modal" role="dialog" aria-modal="true" dir="rtl">
+    <div class="admin-card">
+      <div class="admin-header">
+        <div>
+          <span class="admin-eyebrow">LIVE BROADCAST</span>
+          <h2>שידור הודעה על המסך</h2>
+        </div>
+        <button class="chrome-icon" id="admin-close" aria-label="סגור">✕</button>
+      </div>
+
+      <div class="admin-field">
+        <label for="admin-pin">קוד PIN</label>
+        <input type="password" id="admin-pin" inputmode="numeric" placeholder="הזן קוד…" autocomplete="current-password" />
+      </div>
+
+      <div class="admin-field">
+        <label for="admin-text">הודעה למבקרים (עד 280 תווים)</label>
+        <textarea id="admin-text" rows="3" maxlength="280" dir="auto" placeholder="כתוב כאן מה שיופיע לכולם על המסך…"></textarea>
+      </div>
+
+      <div class="admin-styles">
+        <label class="style-opt">
+          <input type="radio" name="broadcast-style" value="banner" checked />
+          <span>באנר תחתון עדין</span>
+        </label>
+        <label class="style-opt">
+          <input type="radio" name="broadcast-style" value="overlay" />
+          <span>הודעה במרכז המסך</span>
+        </label>
+      </div>
+
+      <div class="admin-actions">
+        <button class="admin-btn-primary" id="admin-send">שדר עכשיו</button>
+        <button class="admin-btn-ghost" id="admin-clear">נקה הודעה</button>
+      </div>
+
+      <div class="admin-status" id="admin-status" aria-live="polite"></div>
+    </div>
+  </div>
+
   <script type="module" src="app.js"></script>
+  <script type="module" src="broadcast.js"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>

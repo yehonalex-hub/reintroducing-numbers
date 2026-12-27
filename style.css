@@ -1065,3 +1065,275 @@ body.zen-mode .grid-frame {
     gap: 4px;
   }
 }
+
+/* ── Live On-Screen Broadcast Banner & Spotlight Overlay ─────────────── */
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--fg-muted);
+  flex-shrink: 0;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: livePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.82); }
+}
+
+.live-dismiss {
+  background: transparent;
+  border: none;
+  color: var(--fg-subtle);
+  cursor: pointer;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.live-dismiss:hover {
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.live-banner {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 45;
+  max-width: min(92vw, 680px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(10, 10, 12, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.85);
+  animation: bannerIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes bannerIn {
+  from { opacity: 0; transform: translate(-50%, 16px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.live-banner-text {
+  font-size: 0.94rem;
+  color: var(--fg);
+  line-height: 1.4;
+}
+
+.live-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: panelReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.live-overlay-card {
+  width: min(580px, 100%);
+  background: #08080a;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  padding: 28px 32px 34px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95);
+}
+
+.live-overlay-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.live-overlay-text {
+  font-family: var(--font-serif-he);
+  font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+  line-height: 1.32;
+  color: var(--fg);
+  white-space: pre-wrap;
+}
+
+/* ── Secret Admin Broadcast Composer ─────────────────────────────────── */
+.admin-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.admin-card {
+  width: min(440px, 100%);
+  background: #0a0a0c;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.95);
+}
+
+.admin-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.admin-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.admin-header h2 {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-field label {
+  font-size: 0.78rem;
+  color: var(--fg-muted);
+}
+
+.admin-field input,
+.admin-field textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--fg);
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+.admin-field input:focus,
+.admin-field textarea:focus {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.admin-styles {
+  display: flex;
+  gap: 10px;
+}
+
+.style-opt {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  font-size: 0.82rem;
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+
+.style-opt input {
+  accent-color: var(--accent);
+}
+
+.admin-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.admin-btn-primary,
+.admin-btn-ghost {
+  height: 40px;
+  border-radius: 10px;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease, background 0.2s ease, transform 0.14s ease;
+}
+
+.admin-btn-primary {
+  flex: 1;
+  background: var(--fg);
+  color: #000000;
+  border: none;
+}
+
+.admin-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.admin-btn-ghost {
+  padding: 0 16px;
+  background: transparent;
+  color: var(--fg-muted);
+  border: 1px solid var(--hairline);
+}
+
+.admin-btn-ghost:hover {
+  color: var(--fg);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.admin-btn-primary:disabled,
+.admin-btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: wait;
+}
+
+.admin-status {
+  min-height: 1.2em;
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+}
+
+.admin-status.success {
+  color: #4ade80;
+}
+
+.admin-status.error {
+  color: #f87171;
+}

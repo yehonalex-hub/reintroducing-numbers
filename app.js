@@ -760,6 +760,8 @@ btnZenExit.addEventListener('click', () => setZenMode(false));
 window.addEventListener('resize', resizeCanvas);
 
 window.addEventListener('keydown', (e) => {
+  if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+
   if (e.key === 'Escape') {
     if (state.inspectedNum !== null) closeInspector();
     else if (!drawer.classList.contains('hidden')) drawer.classList.add('hidden');
